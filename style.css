@@ -847,3 +847,179 @@ h1 {
     min-height: 230px;
   }
 }
+.header-actions,
+.github-link,
+.beta-hello,
+.beta-speech button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-actions {
+  gap: 9px;
+}
+.github-link {
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: white;
+  color: #121015;
+  box-shadow: 0 4px 15px #32023b14;
+}
+.beta-hello {
+  position: absolute;
+  top: calc(100% - 5px);
+  right: 3.4vw;
+  gap: 15px;
+  transform-origin: 90% 0;
+  filter: drop-shadow(0 6px 12px #57184422);
+}
+.beta-speech {
+  position: relative;
+  padding: 12px 32px 12px 15px;
+  border-radius: 16px;
+  background: white;
+  color: #494252;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+.beta-speech strong {
+  display: block;
+  color: #171422;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+}
+.beta-speech:after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 48%;
+  width: 9px;
+  height: 12px;
+  background: white;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 33%,
+    60% 33%,
+    60% 66%,
+    30% 66%,
+    30% 100%,
+    0 100%
+  );
+}
+.beta-speech button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  color: #645d70;
+  border-radius: 50%;
+}
+.beta-speech button:hover {
+  background: #f2eff8;
+  color: #15101b;
+}
+.beta-bot {
+  flex: none;
+  image-rendering: pixelated;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .github-link {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .github-link:hover {
+    transform: translateY(-2px) scale(1.05);
+  }
+  .github-link:active {
+    transform: scale(0.95);
+  }
+  .beta-bot {
+    animation: bot-hop 2s 0.75s ease-in-out 2;
+  }
+  .beta-eyes,
+  .beta-mouth {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .beta-eyes {
+    animation: bot-blink 2s steps(1) 2;
+  }
+  .beta-mouth {
+    animation: bot-talk 0.32s 0.85s steps(1) 8;
+  }
+  @keyframes bot-hop {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes bot-blink {
+    90% {
+      transform: scaleY(0.33);
+    }
+  }
+  @keyframes bot-talk {
+    50% {
+      transform: scaleY(2);
+    }
+  }
+}
+@media (max-width: 1030px) {
+  header .black {
+    padding: 12px 14px;
+    gap: 7px;
+  }
+  .github-link {
+    width: 44px;
+    height: 44px;
+  }
+  nav a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 850px) {
+  header nav {
+    position: absolute;
+    top: 76px;
+  }
+  .beta-hello {
+    top: 132px;
+    right: 16px;
+    gap: 12px;
+  }
+  .beta-bot {
+    width: 44px;
+    height: 44px;
+  }
+  .beta-speech {
+    font-size: 12px;
+    padding: 8px 29px 8px 12px;
+  }
+  .beta-speech strong {
+    font-size: 14px;
+  }
+}
+@media (max-width: 560px) {
+  .beta-hello {
+    right: 0;
+    left: 0;
+  }
+  .art {
+    top: 37.5%;
+    width: min(44vw, max(160px, 22svh));
+  }
+}
+@media (max-width: 360px) {
+  header .black svg {
+    display: none;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  header .black {
+    padding-inline: 12px;
+  }
+}
+

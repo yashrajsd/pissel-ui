@@ -1,3 +1,4 @@
+import { BetaHello, GitHubLink } from "./BetaHello";
 import { lazy, Suspense, useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { motion, MotionConfig } from "framer-motion";
@@ -103,9 +104,13 @@ function App() {
             </a>
           ))}
         </nav>
-        <a className="pill black" href="#download">
-          Download <Pixel name="arrow" />
-        </a>
+        <div className="header-actions">
+          <GitHubLink />
+          <a className="pill black" href="#download">
+            Download <Pixel name="arrow" />
+          </a>
+        </div>
+        <BetaHello />
       </header>
       <main>
         <section id="overview">
