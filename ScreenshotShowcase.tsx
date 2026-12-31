@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import { Jelly } from "./Features";
 import Pixel from "./PixelSprite";
 
 const source =
@@ -21,6 +22,21 @@ const demos = {
     "Generating notes",
     "Saved to Language models",
     "Attention • Words get different weights depending on context.\n\nReview — How could “river” change the meaning of “bank”?",
+  ],
+  Debug: [
+    "Analyzing stack trace",
+    "Fix prompt",
+    "Guard the empty response before reading .name. Add a test for a missing user and verify the fallback label.",
+  ],
+  Guide: [
+    "Finding the next step",
+    "Guide · Step 01",
+    "Open File and choose Export. Select PDF in the format menu, then review the destination before saving.",
+  ],
+  Memory: [
+    "Searching saved captures",
+    "Pinned · course notes",
+    "The lecture on attention is in your pinned screenshots from Monday. It covers context and word meanings.",
   ],
   Listen: ["Preparing narration", "Free text-to-speech", narration],
 };
@@ -93,7 +109,15 @@ function Capture({ view }: { view: View }) {
   return (
     <>
       <div className="captureArea">
-        {view === "Listen" ? narration : source}
+        {view === "Guide"
+          ? "How can I export this document as a PDF?"
+          : view === "Debug"
+            ? "TypeError: Cannot read properties of null (reading 'name')"
+            : view === "Memory"
+              ? "Find my lecture about how words get their meaning."
+              : view === "Listen"
+                ? narration
+                : source}
         <div className="marquee" aria-hidden />
         <div className="pointerPath" aria-hidden>
           <svg width="30" height="36" viewBox="0 0 30 36">
@@ -115,6 +139,18 @@ function Capture({ view }: { view: View }) {
             transition={{ type: "spring", stiffness: 280, damping: 25 }}
           >
             <div className="resultTitle">
+              <Jelly
+                small
+                pose={
+                  view === "Debug"
+                    ? "code"
+                    : view === "Notebook" || view === "Memory"
+                      ? "study"
+                      : view === "Translate"
+                        ? "world"
+                        : "rose"
+                }
+              />
               <Pixel name={phase === 1 ? "star" : "check"} />
               {phase === 1 ? progress + "…" : title}
             </div>

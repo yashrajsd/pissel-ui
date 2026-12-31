@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 export const stages = ["Capture", "Extract", "Explain", "Translate", "Save"];
 export const captions = [
-  "Turn screenshots into editable text, AI explanations and organized notes.",
+  "Free screenshot OCR for Windows. Extract text, ask AI and search saved captures.",
   "Pull editable text from a screenshot with local OCR. Review it before sending.",
   "Get a plain-language explanation or a debugging prompt for your coding assistant.",
   "Read a translation of the selected area without leaving your current window.",

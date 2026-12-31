@@ -1,8 +1,10 @@
+import { Requirements } from "./Features";
 import { useEffect, useState } from "react";
 import Pixel from "./PixelSprite";
 import { motion } from "framer-motion";
 const installerUrl =
-  import.meta.env.VITE_INSTALLER_URL
+  import.meta.env.VITE_INSTALLER_URL ||
+  "https://github.com/yashrajsd/Pissel-SS/releases/latest/download/Pissel-Setup-x64.exe";
 function platform() {
   const ua = navigator.userAgent;
   return /Android|iPhone|iPad/.test(ua)
@@ -23,7 +25,9 @@ export function DownloadCTA({ hero = false }) {
       return () => clearTimeout(id);
     }
   }, [sent]);
-  const direct = !hero || platform() === "Windows";
+  const [windows, setWindows] = useState(true);
+  useEffect(() => setWindows(platform() === "Windows"), []);
+  const direct = !hero || windows;
   return (
     <motion.a
       whileHover={{ scale: 1.04 }}
@@ -98,7 +102,7 @@ export function Releases() {
           >
             <Pixel name={(["windows", "mac", "linux"] as const)[i]} />
             {os === "macOS" ? mac : os}
-            <span>{i === 0 ? "x64 installer · 163 MB" : "Unavailable"}</span>
+            <span>{i === 0 ? "x64 installer" : "Unavailable"}</span>
           </button>
         ))}
       </div>
@@ -115,16 +119,34 @@ export function Releases() {
         )}
       </div>
       <details id="release">
-        <summary>Build 01 · Release notes and SHA-256</summary>
+        <summary>Release notes and SHA-256</summary>
         <p>
-          Windows x64 installer with local Kokoro voices, optional DirectML
-          acceleration and speech noise filtering. Run Pissel-Setup-x64.exe and
-          follow the setup wizard. Open Pissel from the Start menu.
+          Run Pissel-Setup-x64.exe, open Pissel from Start and press Ctrl +
+          Shift + X to capture a region. The button above downloads the latest
+          installer. For the matching checksum, open the asset details on{" "}
+          <a
+            href="https://github.com/yashrajsd/Pissel-SS/releases/latest"
+            className="underline"
+          >
+            GitHub Releases ↗
+          </a>
+          .
+        </p>
+        <p>
+          Reference installer ·{" "}
+          <a
+            className="underline"
+            href="https://github.com/yashrajsd/Pissel-SS/releases/tag/v0.2.6"
+          >
+            v0.2.6
+          </a>{" "}
+          · 163 MiB · SHA-256
         </p>
         <code className="break-all">
-          01C172EB7ADF4E2D04B6F4AB938071E8897090A99219EC3D65F4D3C899852423
+          7de0e4ef2fbeb26466799514b11e59f530e43897c99a3f28959141e9e4f1ca3d
         </code>
       </details>
+      <Requirements />
     </section>
   );
 }

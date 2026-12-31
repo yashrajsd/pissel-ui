@@ -1,3 +1,4 @@
+import { Jelly } from "./Features";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
@@ -29,13 +30,14 @@ export function GitHubLink() {
 
 export function BetaHello() {
   const reduced = useReducedMotion();
-  const [open, setOpen] = useState(() => {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
     try {
-      return !sessionStorage.getItem("pissel-beta-dismissed");
+      setOpen(!sessionStorage.getItem("pissel-beta-dismissed"));
     } catch {
-      return true;
+      setOpen(true);
     }
-  });
+  }, []);
   function dismiss() {
     setOpen(false);
     try {
@@ -57,7 +59,7 @@ export function BetaHello() {
       {open && (
         <motion.aside
           className="beta-hello"
-          aria-label="Beta announcement"
+          aria-label="Meet Jelly"
           initial={reduced ? false : { opacity: 0, y: -8, scale: 0.94 }}
           animate={{
             opacity: 1,
@@ -77,9 +79,9 @@ export function BetaHello() {
           }}
         >
           <div className="beta-speech">
-            <strong>We’re in beta!</strong>
-            We’re adding new features daily.
-            <button aria-label="Dismiss beta announcement" onClick={dismiss}>
+            <strong>Hi, I’m Jelly!</strong>
+            Meet your screen companion.
+            <button aria-label="Dismiss Jelly introduction" onClick={dismiss}>
               <svg
                 width="14"
                 height="14"
@@ -95,33 +97,9 @@ export function BetaHello() {
               </svg>
             </button>
           </div>
-          <svg
-            className="beta-bot"
-            aria-hidden="true"
-            viewBox="0 0 20 20"
-            width="60"
-            height="60"
-            shapeRendering="crispEdges"
-          >
-            <path
-              fill="#211637"
-              d="M9 2h2v4h5v1h2v3h2v5h-2v2h-2v1h-2v2h-3v-2H9v2H6v-2H4v-1H2v-2H0v-5h2V7h2V6h5z"
-            />
-            <path
-              fill="#c9adff"
-              d="M4 7h12v1h1v8H3V8h1zM1 11h1v3H1zm17 0h1v3h-1z"
-            />
-            <path fill="white" d="M4 7h11v1H4v6H3V8h1z" />
-            <path fill="#8058cb" d="M4 15h12v2H4z" />
-            <path fill="#211637" d="M5 9h10v6H5zM8 0h4v4H8z" />
-            <path fill="#fff497" d="M9 1h2v2H9z" />
-            <path
-              className="beta-eyes"
-              fill="#fff"
-              d="M7 10h2v3H7zm4 0h2v3h-2z"
-            />
-            <path className="beta-mouth" fill="#ff9980" d="M9 13h2v1H9z" />
-          </svg>
+          <a href="#characters" aria-label="Explore Jelly characters">
+            <Jelly small />
+          </a>
         </motion.aside>
       )}
     </AnimatePresence>

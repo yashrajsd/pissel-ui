@@ -1,0 +1,367 @@
+.explorer,
+#characters {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(30px, 6vw, 94px);
+  align-items: center;
+}
+.explorer {
+  margin: 56px 0 38px;
+}
+.featureList button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 18px;
+  font-size: clamp(17px, 1.6vw, 23px);
+  font-weight: 540;
+  letter-spacing: -0.045em;
+  padding: 17px 0;
+  border-top: 1px solid #25193c32;
+  transition: color 0.2s;
+}
+.featureList button span,
+.sceneCopy small,
+.example small {
+  font:
+    500 13px ui-monospace,
+    monospace;
+  letter-spacing: 0.015em;
+}
+.featureList b {
+  margin-left: auto;
+  opacity: 0.25;
+  transition: transform 0.3s;
+}
+.featureList button:is(:hover, [aria-pressed="true"]) {
+  color: #7133cd;
+}
+.featureList button:is(:hover, [aria-pressed="true"]) b {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+#scene {
+  min-width: 0;
+}
+.illustration,
+#characters figure {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 45%, white, #fff6 58%, transparent),
+    var(--wash);
+  border-radius: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.rose {
+  --wash: #ffc9d6;
+}
+.study {
+  --wash: #a3e5d4;
+}
+.code {
+  --wash: #cab4ff;
+}
+.world {
+  --wash: #ade0ff;
+}
+.art {
+  --wash: #ffcc89;
+}
+.illustration:before,
+#characters figure:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#3a135423 0.9px, transparent 1px) center/9px 9px;
+  mask-image: linear-gradient(140deg, black, transparent 45%, black);
+  z-index: -1;
+}
+.jelly {
+  display: block;
+  position: relative;
+  width: 155px;
+  aspect-ratio: 1;
+  flex: none;
+  animation: floatJelly 3.5s ease-in-out infinite;
+}
+.jelly img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.jelly img:last-child {
+  opacity: 0;
+  animation: jellyBlink 4s steps(1) infinite;
+}
+.jelly img:first-child {
+  animation: jellyOpen 4s steps(1) infinite;
+}
+.jelly.tiny {
+  width: 72px;
+}
+.resultTitle .tiny {
+  width: 38px;
+  margin: -7px 0;
+}
+.resultTitle .tiny + svg {
+  display: none;
+}
+.example {
+  padding: 20px 24px;
+  border-radius: 19px;
+  background: #201c29;
+  color: white;
+  box-shadow: 0 16px 32px -16px #2e174999;
+  width: min(100%, 365px);
+  font-weight: 540;
+  line-height: 1.32;
+}
+.example small {
+  color: #d8c4fb;
+}
+.example div {
+  font-size: 19px;
+  margin: 10px 0 16px;
+  animation: revealText 0.7s both;
+}
+.example span {
+  color: #a6efd3;
+  display: block;
+  font-size: 14px;
+  animation: showResult 0.36s 0.65s both;
+}
+.sceneCopy {
+  padding: 25px 5px 0;
+  min-height: 240px;
+}
+.sceneCopy small {
+  color: #6636b8;
+}
+.sceneCopy h3 {
+  margin: 7px 0 14px;
+  line-height: 1.09;
+}
+.moreLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  font-weight: 550;
+}
+.moreLinks a:hover {
+  text-decoration: underline;
+}
+#characters {
+  background: #fff3eb;
+}
+#characters figure {
+  min-height: 410px;
+  transition: background-color 0.4s;
+}
+#characters figure .jelly {
+  width: min(95%, 325px);
+  animation:
+    popJelly 0.5s both,
+    floatJelly 3.3s 0.5s ease-in-out infinite;
+}
+#characters figcaption {
+  font-size: 15px;
+  text-align: center;
+}
+.cast {
+  display: flex;
+  gap: 10px;
+  margin: 28px 0;
+}
+.cast button {
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 4px;
+  transition: transform 0.25s;
+}
+.cast button[aria-pressed="true"] {
+  border-color: #251943;
+  transform: translateY(-5px);
+}
+.cast button:hover {
+  transform: translateY(-6px) rotate(-6deg);
+}
+.blockWrap p.fine {
+  font-size: 15px;
+}
+#requirements {
+  margin-top: 65px;
+  scroll-margin-top: 20px;
+}
+#requirements dl {
+  margin: 24px 0;
+}
+#requirements dl div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 18px;
+  border-top: 1px solid #ccc;
+  padding: 21px 0;
+  font-size: 17px;
+}
+#requirements dt {
+  font-weight: 620;
+}
+#requirements dd {
+  line-height: 1.6;
+  color: #4a4652;
+}
+#preview button:focus-visible,
+footer a:focus-visible {
+  outline-color: #e6cbff;
+}
+#preview .light button:focus-visible {
+  outline-color: #271e78;
+}
+@keyframes floatJelly {
+  0%,
+  100% {
+    transform: translateY(1%) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4%) rotate(3deg);
+  }
+}
+@keyframes jellyBlink {
+  95% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 0;
+  }
+}
+@keyframes jellyOpen {
+  95% {
+    opacity: 0;
+  }
+  99% {
+    opacity: 1;
+  }
+}
+@keyframes popJelly {
+  0% {
+    transform: scale(0.7, 0.6);
+  }
+  65% {
+    transform: scale(1.08, 1.05);
+  }
+  100% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes revealText {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes showResult {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 850px) {
+  .explorer,
+  #characters {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .explorer {
+    margin-top: 32px;
+  }
+  .featureList {
+    display: none;
+  }
+  .explorer .featurePicker {
+    display: block;
+    border: 1px solid #ccc;
+    border-radius: 14px;
+    color: #251943;
+    font-weight: 550;
+    font-size: 16px;
+    letter-spacing: -0.025em;
+    width: 100%;
+    padding: 14px 10px;
+    background: white;
+  }
+  .illustration {
+    padding: 15px 18px 22px;
+  }
+  .illustration .jelly {
+    width: 120px;
+  }
+  .sceneCopy {
+    min-height: 0;
+  }
+  #characters figure {
+    min-height: 300px;
+  }
+  #characters figure .jelly {
+    width: 205px;
+  }
+  #requirements dl div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    font-size: 16px;
+  }
+  .jelly.tiny {
+    width: 50px;
+  }
+  .resultTitle .tiny {
+    width: 32px;
+  }
+  .beta-hello {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.featureList > div {
+  position: relative;
+}
+.featurePicker {
+  display: none;
+}
+@media (max-width: 760px) {
+  #preview .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px 2px;
+    margin: 20px 0;
+  }
+  #preview .tabs button {
+    padding: 9px 0;
+    font-size: clamp(10px, 3.15vw, 14px);
+  }
+  #preview .resultTitle {
+    font-size: 14px;
+    gap: 6px;
+  }
+}
